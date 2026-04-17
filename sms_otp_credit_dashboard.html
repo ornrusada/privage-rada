@@ -282,6 +282,142 @@
         .analysis-item .detail { font-size: 12px; color: var(--text-secondary); line-height: 1.5; }
         .highlight { color: var(--privage-purple); font-weight: 700; }
         .warning-text { color: var(--privage-orange); font-weight: 600; }
+        /* Alert Panel */
+        .alert-panel {
+            background: var(--card-bg);
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(143, 40, 140, 0.06);
+            border: 1px solid var(--border);
+            margin-bottom: 24px;
+        }
+        .alert-panel h3 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .alert-panel h3 .bell { font-size: 18px; }
+        .alert-list { display: flex; flex-direction: column; gap: 10px; }
+        .alert-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+        .alert-item.critical {
+            background: linear-gradient(135deg, #fde8e4, #fce4e9);
+            border-left: 4px solid #d42f4e;
+        }
+        .alert-item.warning {
+            background: linear-gradient(135deg, #fde8e4, #fef3c7);
+            border-left: 4px solid var(--privage-orange);
+        }
+        .alert-item.info {
+            background: var(--privage-purple-light);
+            border-left: 4px solid var(--privage-purple);
+        }
+        .alert-item .alert-icon {
+            font-size: 20px;
+            flex-shrink: 0;
+            width: 32px;
+            text-align: center;
+        }
+        .alert-item .alert-content { flex: 1; }
+        .alert-item .alert-title { font-weight: 600; margin-bottom: 2px; }
+        .alert-item .alert-detail { font-size: 12px; color: var(--text-secondary); }
+        .alert-item .alert-badge {
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .alert-badge.days-30 { background: #d42f4e; color: #fff; }
+        .alert-badge.days-60 { background: var(--privage-orange); color: #fff; }
+        .alert-badge.days-90 { background: #f59e0b; color: #fff; }
+        .alert-badge.credit-low { background: var(--privage-purple); color: #fff; }
+        .no-alerts {
+            text-align: center;
+            padding: 24px;
+            color: #10b981;
+            font-weight: 600;
+        }
+        .no-alerts .check { font-size: 32px; display: block; margin-bottom: 8px; }
+
+        /* Renewal Timeline */
+        .timeline-card {
+            background: var(--card-bg);
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(143, 40, 140, 0.06);
+            border: 1px solid var(--border);
+            margin-bottom: 24px;
+        }
+        .timeline-card h3 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--text-secondary);
+        }
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .timeline-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            transition: background 0.15s;
+        }
+        .timeline-row:hover { background: #fdf5fd; }
+        .timeline-row .tl-name {
+            width: 180px;
+            font-weight: 600;
+            flex-shrink: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .timeline-row .tl-bar-wrap {
+            flex: 1;
+            height: 24px;
+            background: #f0f0f5;
+            border-radius: 6px;
+            position: relative;
+            overflow: hidden;
+        }
+        .timeline-row .tl-bar {
+            height: 100%;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            color: #fff;
+            min-width: 40px;
+            transition: width 0.3s;
+        }
+        .timeline-row .tl-date {
+            width: 100px;
+            text-align: right;
+            font-size: 12px;
+            color: var(--text-muted);
+            flex-shrink: 0;
+        }
         @media print {
             body { background: #fff; }
             .filters { display: none; }
@@ -324,6 +460,30 @@
 
     <!-- KPI ROW -->
     <div class="kpi-row" id="kpi-row"></div>
+
+    <!-- ALERT PANEL -->
+    <div class="alert-panel" id="alert-panel">
+        <h3><span class="bell">&#128276;</span> แจ้งเตือนต่ออายุ &amp; เครดิต SMS OTP</h3>
+        <div class="alert-list" id="alert-list"></div>
+    </div>
+
+    <!-- RENEWAL TIMELINE -->
+    <div class="timeline-card">
+        <h3>&#128197; Timeline การต่ออายุแพ็กเกจ (เรียงตามวันหมดอายุ)</h3>
+        <div class="timeline" id="renewal-timeline"></div>
+    </div>
+
+    <!-- RENEWAL & CREDIT ANALYSIS CHARTS -->
+    <div class="chart-row">
+        <div class="chart-card">
+            <h3>&#9200; นับถอยหลังต่ออายุ (วันที่เหลือ)</h3>
+            <canvas id="chartCountdown"></canvas>
+        </div>
+        <div class="chart-card">
+            <h3>&#128202; แนวโน้มเครดิต SMS OTP ที่เหลือ (ต่ำ→สูง)</h3>
+            <canvas id="chartCreditHealth"></canvas>
+        </div>
+    </div>
 
     <!-- CHARTS -->
     <div class="chart-row">
@@ -464,8 +624,11 @@ class Dashboard {
     }
 
     init() {
+        this.renderAlerts();
+        this.renderRenewalTimeline();
         this.renderKPIs();
         this.renderCharts();
+        this.renderRenewalCharts();
         this.renderAnalysis();
         this.renderTable();
     }
@@ -504,6 +667,9 @@ class Dashboard {
         const totalPaid = d.reduce((s, b) => s + b.paidCredits, 0);
         const avgCredits = totalBiz ? Math.round(totalCredits / totalBiz) : 0;
         const expiringSoon = d.filter(b => b.status === 'expiring').length;
+        const within30 = d.filter(b => b.daysLeft > 0 && b.daysLeft <= 30).length;
+        const within60 = d.filter(b => b.daysLeft > 0 && b.daysLeft <= 60).length;
+        const lowCredit = d.filter(b => b.totalCredits <= 100 && b.plan !== 'Freemium').length;
 
         document.getElementById('kpi-row').innerHTML = `
             <div class="kpi-card">
@@ -517,14 +683,19 @@ class Dashboard {
                 <div class="kpi-sub">ฟรี ${fmt(totalFree)} + เติมเงิน ${fmt(totalPaid)}</div>
             </div>
             <div class="kpi-card">
-                <div class="kpi-label">เครดิตเฉลี่ย/ธุรกิจ</div>
-                <div class="kpi-value amber">${fmt(avgCredits)}</div>
-                <div class="kpi-sub">เฉลี่ยทุกธุรกิจ</div>
+                <div class="kpi-label">ต่ออายุด่วน (≤30d)</div>
+                <div class="kpi-value ${within30 > 0 ? 'rose' : 'green'}">${within30}</div>
+                <div class="kpi-sub">${within30 > 0 ? '🚨 ต้องดำเนินการด่วน!' : '✅ ปลอดภัย'}</div>
             </div>
             <div class="kpi-card">
-                <div class="kpi-label">ใกล้หมดอายุ (&lt;90 วัน)</div>
-                <div class="kpi-value ${expiringSoon > 0 ? 'rose' : 'green'}">${expiringSoon}</div>
-                <div class="kpi-sub">${expiringSoon > 0 ? 'ต้องติดตาม!' : 'ปลอดภัย'}</div>
+                <div class="kpi-label">เตรียมต่ออายุ (≤60d)</div>
+                <div class="kpi-value ${within60 > 0 ? 'amber' : 'green'}">${within60}</div>
+                <div class="kpi-sub">${within60 > 0 ? '⚠️ ควรติดต่อลูกค้า' : '✅ ปลอดภัย'}</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">เครดิตเหลือน้อย</div>
+                <div class="kpi-value ${lowCredit > 0 ? 'rose' : 'green'}">${lowCredit}</div>
+                <div class="kpi-sub">${lowCredit > 0 ? '🔋 ≤100 เครดิต' : '✅ เครดิตเพียงพอ'}</div>
             </div>
             <div class="kpi-card">
                 <div class="kpi-label">เครดิตเติมเงินรวม</div>
@@ -545,6 +716,7 @@ class Dashboard {
         Object.values(this.charts).forEach(c => c.destroy());
         this.charts = {};
         this.renderCharts();
+        this.renderRenewalCharts();
     }
 
     renderBarChart() {
@@ -627,6 +799,198 @@ class Dashboard {
         });
     }
 
+    renderAlerts() {
+        const alerts = [];
+        const d = this.rawData;
+
+        // 1. Renewal alerts (30-60-90 days)
+        d.filter(b => b.expiry && b.daysLeft > 0 && b.daysLeft <= 90).sort((a,b) => a.daysLeft - b.daysLeft).forEach(b => {
+            if (b.daysLeft <= 30) {
+                alerts.push({
+                    type: 'critical',
+                    icon: '🚨',
+                    title: `${b.name} — แพ็กเกจหมดอายุใน ${b.daysLeft} วัน!`,
+                    detail: `แพลน ${b.plan} หมดอายุ ${new Date(b.expiry).toLocaleDateString('th-TH', {day:'numeric',month:'long',year:'numeric'})} ต้องติดต่อต่ออายุด่วน!`,
+                    badge: `${b.daysLeft} วัน`,
+                    badgeClass: 'days-30'
+                });
+            } else if (b.daysLeft <= 60) {
+                alerts.push({
+                    type: 'warning',
+                    icon: '⚠️',
+                    title: `${b.name} — แพ็กเกจหมดอายุใน ${b.daysLeft} วัน`,
+                    detail: `แพลน ${b.plan} หมดอายุ ${new Date(b.expiry).toLocaleDateString('th-TH', {day:'numeric',month:'long',year:'numeric'})} ควรเริ่มเตรียมต่ออายุ`,
+                    badge: `${b.daysLeft} วัน`,
+                    badgeClass: 'days-60'
+                });
+            } else {
+                alerts.push({
+                    type: 'info',
+                    icon: '📋',
+                    title: `${b.name} — แพ็กเกจหมดอายุใน ${b.daysLeft} วัน`,
+                    detail: `แพลน ${b.plan} หมดอายุ ${new Date(b.expiry).toLocaleDateString('th-TH', {day:'numeric',month:'long',year:'numeric'})}`,
+                    badge: `${b.daysLeft} วัน`,
+                    badgeClass: 'days-90'
+                });
+            }
+        });
+
+        // 2. Low credit alerts (paid credits running low relative to usage)
+        d.filter(b => b.paidCredits > 0 && b.paidCredits < 500 && b.plan !== 'Freemium').forEach(b => {
+            alerts.push({
+                type: 'warning',
+                icon: '💳',
+                title: `${b.name} — เครดิตเติมเงินเหลือน้อย`,
+                detail: `เหลือ ${fmt(b.paidCredits)} เครดิต (ฟรี ${b.freeCredits}) อาจต้องเติมเร็วๆ นี้`,
+                badge: `${fmt(b.paidCredits)}`,
+                badgeClass: 'credit-low'
+            });
+        });
+
+        // 3. Zero paid credit with active plan
+        d.filter(b => b.paidCredits === 0 && b.freeCredits <= 5 && b.plan !== 'Freemium' && b.expiry).forEach(b => {
+            alerts.push({
+                type: 'critical',
+                icon: '🔋',
+                title: `${b.name} — เครดิตใกล้หมด!`,
+                detail: `เครดิตฟรีเหลือ ${b.freeCredits} และไม่มีเครดิตเติมเงิน — หากไม่เติม ระบบ OTP จะใช้งานไม่ได้`,
+                badge: 'เครดิตหมด',
+                badgeClass: 'days-30'
+            });
+        });
+
+        const el = document.getElementById('alert-list');
+        if (alerts.length === 0) {
+            el.innerHTML = '<div class="no-alerts"><span class="check">✅</span>ไม่มีแจ้งเตือน — ทุกธุรกิจยังปลอดภัย!</div>';
+        } else {
+            el.innerHTML = alerts.map(a => `
+                <div class="alert-item ${a.type}">
+                    <div class="alert-icon">${a.icon}</div>
+                    <div class="alert-content">
+                        <div class="alert-title">${a.title}</div>
+                        <div class="alert-detail">${a.detail}</div>
+                    </div>
+                    <span class="alert-badge ${a.badgeClass}">${a.badge}</span>
+                </div>
+            `).join('');
+        }
+    }
+
+    renderRenewalTimeline() {
+        const d = this.rawData.filter(b => b.expiry && b.daysLeft > 0).sort((a, b) => a.daysLeft - b.daysLeft);
+        const maxDays = Math.max(...d.map(b => b.daysLeft), 1);
+
+        const el = document.getElementById('renewal-timeline');
+        el.innerHTML = d.map(b => {
+            const pct = Math.min(Math.round(b.daysLeft / maxDays * 100), 100);
+            let barColor;
+            if (b.daysLeft <= 30) barColor = '#d42f4e';
+            else if (b.daysLeft <= 60) barColor = COLORS.orange;
+            else if (b.daysLeft <= 90) barColor = '#f59e0b';
+            else if (b.daysLeft <= 180) barColor = COLORS.purple;
+            else barColor = '#10b981';
+
+            const expiryStr = new Date(b.expiry).toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: '2-digit' });
+            return `<div class="timeline-row">
+                <div class="tl-name">${b.name}</div>
+                <div class="tl-bar-wrap">
+                    <div class="tl-bar" style="width:${pct}%; background:${barColor}">${b.daysLeft}d</div>
+                </div>
+                <div class="tl-date">${expiryStr}</div>
+            </div>`;
+        }).join('');
+    }
+
+    renderRenewalCharts() {
+        // Countdown chart
+        const renewalData = [...this.rawData].filter(b => b.expiry && b.daysLeft > 0).sort((a,b) => a.daysLeft - b.daysLeft);
+        const countdownColors = renewalData.map(b => {
+            if (b.daysLeft <= 30) return '#d42f4e';
+            if (b.daysLeft <= 60) return COLORS.orange;
+            if (b.daysLeft <= 90) return '#f59e0b';
+            return '#10b981';
+        });
+
+        this.charts.countdown = new Chart(document.getElementById('chartCountdown'), {
+            type: 'bar',
+            data: {
+                labels: renewalData.map(b => b.name.length > 12 ? b.name.slice(0,12)+'…' : b.name),
+                datasets: [{
+                    label: 'วันที่เหลือ',
+                    data: renewalData.map(b => b.daysLeft),
+                    backgroundColor: countdownColors,
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: ctx => {
+                                const b = renewalData[ctx.dataIndex];
+                                const zone = b.daysLeft <= 30 ? '🚨 ด่วนมาก!' : b.daysLeft <= 60 ? '⚠️ เตรียมต่ออายุ' : b.daysLeft <= 90 ? '📋 ติดตาม' : '✅ ปลอดภัย';
+                                return `${ctx.raw} วัน — ${zone}`;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        ticks: { callback: v => v + 'd' },
+                        grid: {
+                            color: (ctx) => {
+                                if (ctx.tick.value === 30) return '#d42f4e44';
+                                if (ctx.tick.value === 60) return COLORS.orange + '44';
+                                return '#eee';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Credit health chart (low to high)
+        const creditData = [...this.rawData].filter(b => b.plan !== 'Freemium').sort((a,b) => a.totalCredits - b.totalCredits);
+        const creditColors = creditData.map(b => {
+            if (b.totalCredits <= 20) return '#d42f4e';
+            if (b.totalCredits <= 100) return COLORS.orange;
+            if (b.totalCredits <= 500) return '#f59e0b';
+            return COLORS.purple;
+        });
+
+        this.charts.creditHealth = new Chart(document.getElementById('chartCreditHealth'), {
+            type: 'bar',
+            data: {
+                labels: creditData.map(b => b.name.length > 12 ? b.name.slice(0,12)+'…' : b.name),
+                datasets: [{
+                    label: 'เครดิตรวม',
+                    data: creditData.map(b => b.totalCredits),
+                    backgroundColor: creditColors,
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: ctx => {
+                                const b = creditData[ctx.dataIndex];
+                                return `รวม ${fmt(b.totalCredits)} (ฟรี ${b.freeCredits} + เติมเงิน ${fmt(b.paidCredits)})`;
+                            }
+                        }
+                    }
+                },
+                scales: { x: { ticks: { callback: v => fmt(v) } } }
+            }
+        });
+    }
+
     renderAnalysis() {
         const d = this.rawData;
         const totalCredits = d.reduce((s, b) => s + b.totalCredits, 0);
@@ -664,6 +1028,54 @@ class Dashboard {
                     : 'ไม่มีธุรกิจที่ใกล้หมดอายุภายใน 90 วัน'
             }
         ];
+
+        // Renewal & credit trend analyses
+        const within30 = d.filter(b => b.daysLeft > 0 && b.daysLeft <= 30);
+        const within60 = d.filter(b => b.daysLeft > 30 && b.daysLeft <= 60);
+        const within90 = d.filter(b => b.daysLeft > 60 && b.daysLeft <= 90);
+
+        analyses.push({
+            title: '🚨 ต่ออายุด่วน (≤30 วัน)',
+            detail: within30.length > 0
+                ? `<span class="warning-text">${within30.length} ธุรกิจ</span>ต้องต่ออายุภายใน 30 วัน: ${within30.map(b => `<strong>${b.name}</strong> (${b.daysLeft}d, ${b.plan})`).join(', ')}`
+                : '<span style="color:#10b981">ไม่มีธุรกิจที่ต้องต่ออายุด่วน</span>'
+        });
+
+        analyses.push({
+            title: '⚠️ เตรียมต่ออายุ (31-60 วัน)',
+            detail: within60.length > 0
+                ? `${within60.length} ธุรกิจควรเริ่มเตรียม: ${within60.map(b => `<strong>${b.name}</strong> (${b.daysLeft}d)`).join(', ')}`
+                : '<span style="color:#10b981">ไม่มี</span>'
+        });
+
+        analyses.push({
+            title: '📋 ติดตาม (61-90 วัน)',
+            detail: within90.length > 0
+                ? `${within90.length} ธุรกิจ: ${within90.map(b => `<strong>${b.name}</strong> (${b.daysLeft}d)`).join(', ')}`
+                : '<span style="color:#10b981">ไม่มี</span>'
+        });
+
+        // Renewal rate by quarter
+        const quarters = {};
+        d.filter(b => b.expiry).forEach(b => {
+            const date = new Date(b.expiry);
+            const q = `Q${Math.ceil((date.getMonth()+1)/3)}/${date.getFullYear()}`;
+            quarters[q] = (quarters[q] || 0) + 1;
+        });
+        const qStr = Object.entries(quarters).map(([q, n]) => `${q}: ${n} ธุรกิจ`).join(' | ');
+        analyses.push({
+            title: '📊 แนวโน้มการต่ออายุรายไตรมาส',
+            detail: `กระจายตาม Quarter ที่หมดอายุ: ${qStr} — ไตรมาสที่มีหมดอายุเยอะต้องเตรียม capacity ทีม Sales/CS ล่วงหน้า`
+        });
+
+        // Credit depletion risk
+        const lowCreditActive = d.filter(b => b.totalCredits <= 100 && b.plan !== 'Freemium' && b.daysLeft > 0);
+        analyses.push({
+            title: '🔋 ธุรกิจที่เครดิตเหลือน้อย (≤100)',
+            detail: lowCreditActive.length > 0
+                ? `<span class="warning-text">${lowCreditActive.length} ธุรกิจ</span>เครดิตเหลือน้อยมาก: ${lowCreditActive.map(b => `<strong>${b.name}</strong> (${fmt(b.totalCredits)} เครดิต)`).join(', ')} — ควรแนะนำให้เติมเครดิตก่อนหมด`
+                : '<span style="color:#10b981">ทุกธุรกิจมีเครดิตเพียงพอ</span>'
+        });
 
         document.getElementById('analysis-grid').innerHTML = analyses.map(a => `
             <div class="analysis-item">
