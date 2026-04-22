@@ -433,7 +433,7 @@
             <div class="logo">P</div>
             <div>
                 <h1>Privage SMS OTP Credit Dashboard</h1>
-                <div class="subtitle">รายงานเครดิต SMS OTP ของทุกธุรกิจ — ข้อมูล ณ วันที่ 17 เม.ย. 2569 (ศุกร์)</div>
+                <div class="subtitle">รายงานเครดิต SMS OTP ของทุกธุรกิจ — ข้อมูล ณ วันที่ 22 เม.ย. 2569 (อังคาร) | Week #2</div>
             </div>
         </div>
         <div class="filters">
@@ -524,39 +524,82 @@
 
     <div class="footer" style="border-top: 2px solid var(--border); margin-top: 20px; padding-top: 16px;">
         <span style="background: var(--privage-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 600;">Privage</span> SMS OTP Credit Dashboard — สร้างโดย Claude สำหรับ Orn (RADA RICHNESS)<br>
-        อัปเดตทุกวันศุกร์ | Week #1 Baseline: 17 เม.ย. 2569
+        อัปเดตทุกวันศุกร์ | Week #2: 22 เม.ย. 2569 | Baseline: 17 เม.ย. 2569
     </div>
 </div>
 
 <script>
-// ─── DATA (snapshot: 17 Apr 2026 / 2569) ───
+// ─── DATA (snapshot: 22 Apr 2026 / 2569 — Week #2) ───
 const BUSINESSES = [
     { name: "RADA RICHNESS", plan: "Starter", expiry: "2026-09-25", freeCredits: 20, paidCredits: 0 },
     { name: "Beloft Hotel", plan: "Starter", expiry: "2026-09-08", freeCredits: 20, paidCredits: 500 },
-    { name: "K&T super", plan: "Standard", expiry: "2026-09-09", freeCredits: 0, paidCredits: 2734 },
+    { name: "K&T super", plan: "Standard", expiry: "2026-09-09", freeCredits: 0, paidCredits: 2674 },
     { name: "DANILIFE", plan: "Starter", expiry: "2026-09-11", freeCredits: 20, paidCredits: 500 },
     { name: "Dee Vio", plan: "Freemium", expiry: null, freeCredits: 20, paidCredits: 0 },
-    { name: "Zuzu Clinic", plan: "Starter", expiry: "2026-10-03", freeCredits: 12, paidCredits: 2824 },
-    { name: "Tensai Salon", plan: "Starter", expiry: "2026-11-25", freeCredits: 0, paidCredits: 324 },
+    { name: "Zuzu Clinic", plan: "Starter", expiry: "2026-10-03", freeCredits: 11, paidCredits: 2824 },
+    { name: "Tensai Salon", plan: "Starter", expiry: "2026-11-25", freeCredits: 0, paidCredits: 1540 },
     { name: "Qrocerthai", plan: "Starter", expiry: "2026-11-28", freeCredits: 20, paidCredits: 1000 },
-    { name: "มาหาหน่อย หม่าล่าทิ่ง", plan: "Standard", expiry: "2026-12-10", freeCredits: 8, paidCredits: 2840 },
+    { name: "มาหาหน่อย หม่าล่าทิ่ง", plan: "Standard", expiry: "2026-12-10", freeCredits: 4, paidCredits: 2840 },
     { name: "System Excellent", plan: "Starter", expiry: "2027-01-14", freeCredits: 20, paidCredits: 500 },
-    { name: "YBN Thailand", plan: "Starter", expiry: "2027-03-20", freeCredits: 19, paidCredits: 1250 },
+    { name: "YBN Thailand", plan: "Starter", expiry: "2027-03-20", freeCredits: 17, paidCredits: 1250 },
     { name: "CMM HOME", plan: "Starter", expiry: "2027-03-05", freeCredits: 20, paidCredits: 0 },
     { name: "Jniss Studio", plan: "Freemium", expiry: null, freeCredits: 20, paidCredits: 0 },
     { name: "Skill Series", plan: "Starter", expiry: "2027-03-17", freeCredits: 20, paidCredits: 496 },
-    { name: "เกษตร 5 ดาว", plan: "Starter", expiry: "2027-03-09", freeCredits: 10, paidCredits: 1250 },
+    { name: "เกษตร 5 ดาว", plan: "Starter", expiry: "2027-03-09", freeCredits: 5, paidCredits: 1250 },
     { name: "Chata ชะตา", plan: "Starter", expiry: "2027-03-26", freeCredits: 20, paidCredits: 0 },
     { name: "ESC Park Rangsit", plan: "Standard", expiry: "2027-04-08", freeCredits: 19, paidCredits: 1250 },
     { name: "Celeb Medical", plan: "Starter", expiry: "2027-03-30", freeCredits: 16, paidCredits: 500 }
 ];
 
-// Historical weekly data (will grow as Orn adds snapshots every Friday)
+// ─── WEEK #1 BASELINE (17 Apr 2026 / 2569) ───
+const WEEK1_DATA = [
+    { name: "RADA RICHNESS", freeCredits: 20, paidCredits: 0 },
+    { name: "Beloft Hotel", freeCredits: 20, paidCredits: 500 },
+    { name: "K&T super", freeCredits: 0, paidCredits: 2734 },
+    { name: "DANILIFE", freeCredits: 20, paidCredits: 500 },
+    { name: "Dee Vio", freeCredits: 20, paidCredits: 0 },
+    { name: "Zuzu Clinic", freeCredits: 12, paidCredits: 2824 },
+    { name: "Tensai Salon", freeCredits: 0, paidCredits: 324 },
+    { name: "Qrocerthai", freeCredits: 20, paidCredits: 1000 },
+    { name: "มาหาหน่อย หม่าล่าทิ่ง", freeCredits: 8, paidCredits: 2840 },
+    { name: "System Excellent", freeCredits: 20, paidCredits: 500 },
+    { name: "YBN Thailand", freeCredits: 19, paidCredits: 1250 },
+    { name: "CMM HOME", freeCredits: 20, paidCredits: 0 },
+    { name: "Jniss Studio", freeCredits: 20, paidCredits: 0 },
+    { name: "Skill Series", freeCredits: 20, paidCredits: 496 },
+    { name: "เกษตร 5 ดาว", freeCredits: 10, paidCredits: 1250 },
+    { name: "Chata ชะตา", freeCredits: 20, paidCredits: 0 },
+    { name: "ESC Park Rangsit", freeCredits: 19, paidCredits: 1250 },
+    { name: "Celeb Medical", freeCredits: 16, paidCredits: 500 }
+];
+const DAYS_BETWEEN_SNAPSHOTS = 5; // 17 Apr → 22 Apr
+
+// Historical weekly data (grows as Orn adds snapshots every Friday)
 const WEEKLY_SNAPSHOTS = [
-    { week: "17 เม.ย. 69", date: "2026-04-17", data: BUSINESSES.map(b => ({ name: b.name, total: b.freeCredits + b.paidCredits })) }
+    { week: "17 เม.ย. 69", date: "2026-04-17", data: WEEK1_DATA.map(b => ({ name: b.name, total: b.freeCredits + b.paidCredits })) },
+    { week: "22 เม.ย. 69", date: "2026-04-22", data: BUSINESSES.map(b => ({ name: b.name, total: b.freeCredits + b.paidCredits })) }
 ];
 
-const TODAY = new Date("2026-04-17");
+// Delta calculations (real data from Week #1 → Week #2)
+const CREDIT_DELTAS = BUSINESSES.map(b => {
+    const w1 = WEEK1_DATA.find(w => w.name === b.name);
+    const prevTotal = w1 ? (w1.freeCredits + w1.paidCredits) : 0;
+    const currTotal = b.freeCredits + b.paidCredits;
+    const delta = prevTotal - currTotal; // positive = used credits
+    const netChange = currTotal - prevTotal; // positive = gained (e.g. top-up)
+    return {
+        name: b.name,
+        prevTotal,
+        currTotal,
+        delta,
+        netChange,
+        dailyAvg: Math.round((delta / DAYS_BETWEEN_SNAPSHOTS) * 100) / 100,
+        weeklyAvg: Math.round((delta / DAYS_BETWEEN_SNAPSHOTS) * 7 * 100) / 100,
+        topUp: netChange > 0 ? netChange : 0
+    };
+});
+
+const TODAY = new Date("2026-04-22");
 const COLORS = {
     purple: '#8f288c', purpleLight: '#f3e0f3',
     orange: '#f1684d', orangeLight: '#fde8e4',
@@ -586,15 +629,19 @@ function fmt(n) { return n.toLocaleString('th-TH'); }
 
 class Dashboard {
     constructor(data) {
-        this.rawData = data.map(b => ({
-            ...b,
-            totalCredits: b.freeCredits + b.paidCredits,
-            status: getStatus(b.expiry),
-            daysLeft: b.expiry ? daysBetween(b.expiry, TODAY) : 9999,
-            // Estimate daily usage based on plan start assumption
-            estimatedDailyUsage: this.estimateDailyUsage(b),
-            estimatedWeeklyUsage: this.estimateDailyUsage(b) * 7
-        }));
+        this.rawData = data.map(b => {
+            const d = CREDIT_DELTAS.find(cd => cd.name === b.name);
+            const dailyUsage = this.estimateDailyUsage(b);
+            return {
+                ...b,
+                totalCredits: b.freeCredits + b.paidCredits,
+                status: getStatus(b.expiry),
+                daysLeft: b.expiry ? daysBetween(b.expiry, TODAY) : 9999,
+                weeklyDelta: d ? d.delta : 0,
+                estimatedDailyUsage: dailyUsage,
+                estimatedWeeklyUsage: Math.round(dailyUsage * 7 * 100) / 100
+            };
+        });
         this.filteredData = [...this.rawData];
         this.charts = {};
         this.sortCol = null;
@@ -603,23 +650,9 @@ class Dashboard {
     }
 
     estimateDailyUsage(b) {
-        // Estimate: assume plan started ~365 days ago for yearly plans
-        // Credits used = (initial allocation - current remaining)
-        // For Starter: assume started with 20 free + paid amount at purchase
-        // Since we only have 1 snapshot, estimate based on free credits used
-        const freeUsed = 20 - b.freeCredits;
-        if (b.expiry) {
-            const totalDays = daysBetween(b.expiry, TODAY);
-            // Assume 1-year plan, so days since start = 365 - daysLeft
-            const daysSinceStart = Math.max(365 - totalDays, 30);
-            // For businesses with paid credits, estimate they use more
-            if (b.paidCredits > 0) {
-                // Assume they started with more paid credits; estimate ~10-30% used
-                const estimatedPaidUsed = b.paidCredits * 0.15;
-                return Math.round(((freeUsed + estimatedPaidUsed) / daysSinceStart) * 100) / 100;
-            }
-            return freeUsed > 0 ? Math.round((freeUsed / daysSinceStart) * 100) / 100 : 0;
-        }
+        // Use REAL delta data from Week #1 → Week #2 (5 days apart)
+        const d = CREDIT_DELTAS.find(cd => cd.name === b.name);
+        if (d && d.delta > 0) return d.dailyAvg;
         return 0;
     }
 
@@ -784,8 +817,8 @@ class Dashboard {
             data: {
                 labels: d.map(b => b.name.length > 14 ? b.name.slice(0,14)+'…' : b.name),
                 datasets: [
-                    { label: 'เฉลี่ย/วัน (ประมาณการ)', data: d.map(b => b.estimatedDailyUsage), backgroundColor: COLORS.orange + '80', borderColor: COLORS.orange, borderWidth: 1, borderRadius: 4 },
-                    { label: 'เฉลี่ย/สัปดาห์ (ประมาณการ)', data: d.map(b => b.estimatedWeeklyUsage), backgroundColor: COLORS.purple + '50', borderColor: COLORS.purple, borderWidth: 1, borderRadius: 4 }
+                    { label: 'เฉลี่ย/วัน (จริง)', data: d.map(b => b.estimatedDailyUsage), backgroundColor: COLORS.orange + '80', borderColor: COLORS.orange, borderWidth: 1, borderRadius: 4 },
+                    { label: 'เฉลี่ย/สัปดาห์ (จริง)', data: d.map(b => b.estimatedWeeklyUsage), backgroundColor: COLORS.purple + '50', borderColor: COLORS.purple, borderWidth: 1, borderRadius: 4 }
                 ]
             },
             options: {
@@ -1018,8 +1051,17 @@ class Dashboard {
                 detail: `มี <span class="highlight">${zeroCredit.length}</span> ธุรกิจที่เครดิตเติมเงิน = 0: ${zeroCredit.map(b => b.name).join(', ')} — อาจเป็น Free Trial หรือยังไม่เริ่มใช้งานจริง`
             },
             {
-                title: 'ประมาณการใช้เฉลี่ยต่อวัน (Estimated)',
-                detail: `ยังเป็น <span class="warning-text">ข้อมูล Baseline สัปดาห์แรก</span> — หลังจากได้ Snapshot สัปดาห์ถัดไป จะคำนวณ Δ จริงได้ (เครดิตลดลงเท่าไรต่อ 7 วัน = daily avg)`
+                title: '📈 Δ สัปดาห์นี้ (Week #1 → #2, 5 วัน)',
+                detail: (() => {
+                    const used = CREDIT_DELTAS.filter(cd => cd.delta > 0);
+                    const topped = CREDIT_DELTAS.filter(cd => cd.topUp > 0);
+                    const totalUsed = used.reduce((s, cd) => s + cd.delta, 0);
+                    const totalTopUp = topped.reduce((s, cd) => s + cd.topUp, 0);
+                    let msg = `ใช้จริง <span class="highlight">${fmt(totalUsed)}</span> เครดิต จาก ${used.length} ธุรกิจ: ${used.map(cd => `${cd.name} (-${cd.delta})`).join(', ')}`;
+                    if (topped.length > 0) msg += `<br>เติมเครดิตใหม่: ${topped.map(cd => `<span style="color:#10b981;font-weight:600">${cd.name} (+${fmt(cd.topUp)})</span>`).join(', ')}`;
+                    msg += `<br>เฉลี่ยทั้งระบบ: <span class="highlight">${(totalUsed / 5).toFixed(1)}</span> เครดิต/วัน`;
+                    return msg;
+                })()
             },
             {
                 title: 'ธุรกิจใกล้หมดอายุ',
@@ -1094,8 +1136,9 @@ class Dashboard {
             { key: 'freeCredits', label: 'เครดิตฟรี' },
             { key: 'paidCredits', label: 'เครดิตเติมเงิน' },
             { key: 'totalCredits', label: 'เครดิตรวม' },
-            { key: 'estimatedDailyUsage', label: 'เฉลี่ย/วัน (est.)' },
-            { key: 'estimatedWeeklyUsage', label: 'เฉลี่ย/สัปดาห์ (est.)' }
+            { key: 'weeklyDelta', label: 'Δ สัปดาห์นี้' },
+            { key: 'estimatedDailyUsage', label: 'เฉลี่ย/วัน' },
+            { key: 'estimatedWeeklyUsage', label: 'เฉลี่ย/สัปดาห์' }
         ];
 
         document.getElementById('table-head').innerHTML = '<tr>' + cols.map(c =>
@@ -1122,6 +1165,13 @@ class Dashboard {
                         <div class="bar-num">${fmt(b.totalCredits)}</div>
                     </div>
                 </td>
+                <td style="text-align:right">${(() => {
+                    const d = CREDIT_DELTAS.find(cd => cd.name === b.name);
+                    if (!d) return '-';
+                    if (d.topUp > 0) return '<span style="color:#10b981;font-weight:600">+' + fmt(d.topUp) + ' (เติม)</span>';
+                    if (d.delta > 0) return '<span style="color:#d42f4e;font-weight:600">-' + fmt(d.delta) + '</span>';
+                    return '<span style="color:#999">0</span>';
+                })()}</td>
                 <td style="text-align:right">${b.estimatedDailyUsage > 0 ? b.estimatedDailyUsage.toFixed(2) : '-'}</td>
                 <td style="text-align:right">${b.estimatedWeeklyUsage > 0 ? b.estimatedWeeklyUsage.toFixed(2) : '-'}</td>
             </tr>`;
